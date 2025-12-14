@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currículo Expert AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gray: {
+                750: '#2d3748',
+                850: '#1a202c',
+                950: '#0d1117',
+              },
+              primary: {
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0d1117;
+        color: #e6edf3;
+      }
+      /* Custom scrollbar for a "Studio" feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0d1117; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #30363d; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #484f58; 
+      }
+      
+      .resume-paper {
+        font-family: 'Merriweather', serif;
+        background: white;
+        /* Enforcing consistent dark color for the whole document */
+        color: #000000 !important; 
+        line-height: 1.6;
+      }
+
+      /* Force all children to be black to avoid gray/black mix */
+      .resume-paper * {
+        color: #000000 !important;
+      }
+
+      /* Classes específicas para o Currículo (usadas no ReactMarkdown) */
+      .resume-h1 { 
+        font-size: 2em; 
+        font-weight: 700; 
+        margin-bottom: 0.5em; 
+        border-bottom: 2px solid #000; 
+        padding-bottom: 10px;
+        page-break-after: avoid !important; 
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      
+      .resume-h2 { 
+        font-size: 1.25em; 
+        font-weight: 700; 
+        margin-top: 2em; 
+        margin-bottom: 0.8em; 
+        text-transform: uppercase; 
+        border-bottom: 1px solid #ccc;
+        page-break-after: avoid !important; 
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      
+      .resume-h3 { 
+        font-size: 1.1em; 
+        font-weight: 600; 
+        margin-top: 1.2em; 
+        margin-bottom: 0.25em; 
+        page-break-after: avoid !important; 
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      
+      /* CADEIA DE COLA: H3 cola no P, P cola na UL */
+      .resume-h3 + .resume-p {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 0.5em;
+      }
+
+      .resume-p { 
+        margin-bottom: 0.75em; 
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        /* Garante que a data não fique sozinha no final da página */
+        orphans: 3; 
+        widows: 3;
+      }
+      
+      /* Cola o P (Data) na UL (Lista) seguinte se existirem */
+      .resume-p + .resume-ul {
+        margin-top: -0.5em;
+        page-break-before: avoid !important;
+        break-before: avoid !important;
+      }
+      
+      .resume-ul { 
+        list-style-type: disc; 
+        padding-left: 1.5em; 
+        margin-bottom: 0.75em; 
+        
+        /* TRUQUE: border transparent força o navegador a calcular a caixa completa (Block Formatting Context) */
+        /* Isso ajuda o html2pdf a entender onde começa e termina o elemento para aplicar o 'avoid' */
+        border: 1px solid transparent; 
+        
+        page-break-inside: avoid !important;
+        break-inside: avoid !important; 
+      }
+      
+      .resume-li { 
+        margin-bottom: 0.25em; 
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .resume-strong { font-weight: 700; }
+      .resume-em { font-style: italic; }
+      .resume-hr { border-color: #ddd; margin: 15px 0; }
+
+      /* Ensure the paper container doesn't hide overflow during print/generation */
+      @media print {
+        .resume-paper {
+          width: 100%;
+          height: auto;
+          box-shadow: none;
+          margin: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+    "remark-gfm": "https://esm.sh/remark-gfm@^4.0.1"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
